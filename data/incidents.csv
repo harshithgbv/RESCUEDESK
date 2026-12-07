@@ -1,0 +1,8 @@
+ID,Description,Type,Severity,Status,AssignedUnit,ResolvedUnit
+1001,"Cardiac emergency reported near City Hospital","MEDICAL","CRITICAL","RESOLVED","","AMB-101"
+1002,"Residential building fire reported in Sector 4","FIRE","CRITICAL","RESOLVED","","FIR-201"
+1003,"Road accident requiring medical assistance","MEDICAL","HIGH","RESOLVED","","AMB-101"
+1004,"Smoke detected in a commercial building","FIRE","HIGH","RESOLVED","","FIR-201"
+1005,"Public disturbance reported near Central Park","SECURITY","MEDIUM","RESOLVED","","POL-301"
+1006,"Minor medical emergency at a residential area","MEDICAL","LOW","RESOLVED","","AMB-101"
+1007,"Test emergency near Mysuru","MEDICAL","CRITICAL","RESOLVED","","AMB-101"
