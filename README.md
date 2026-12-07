@@ -1,86 +1,194 @@
-﻿# RESCUEDESK – Emergency Response Dispatch Simulator
+﻿# 🚨 RESCUEDESK – Emergency Response Dispatch Simulator
 
-RESCUEDESK is a Java-based emergency response dispatch simulation system designed to manage emergency incidents and coordinate response units through a graphical user interface.
+A Java-based desktop application that simulates an emergency response and dispatch management system. RESCUEDESK helps manage emergency incidents, prioritize requests, assign appropriate emergency units, and track incident resolution through an interactive dashboard.
 
-## Overview
+## 📌 Project Overview
 
-The application simulates how emergency services can receive incidents, prioritize responses, assign suitable emergency units, and maintain incident records.
+RESCUEDESK is designed to demonstrate how object-oriented programming and data structures can be applied to a real-world emergency response scenario.
 
-## Features
+The application allows users to register incidents, automatically dispatch available emergency units based on incident type and severity, monitor unit availability, and resolve incidents.
 
-- Emergency incident management
-- Incident severity and status tracking
-- Emergency unit assignment
-- Ambulance, fire engine, and police unit models
-- Priority-based incident handling
-- Graphical user interface using Java Swing
-- CSV-based incident data storage
-- Emergency response report generation
+## ✨ Key Features
 
-## Object-Oriented Programming Concepts
+- **Incident Registration:** Register emergency incidents with descriptions, categories, and severity levels.
+- **Priority-Based Dispatch:** Prioritize incidents using a priority queue.
+- **Automatic Unit Assignment:** Assign suitable available emergency units based on incident category.
+- **Emergency Fleet Management:** Manage ambulances, fire engines, and police units.
+- **Incident Resolution:** Resolve dispatched incidents and release assigned units.
+- **Interactive Dashboard:** Monitor incidents, statistics, emergency units, and activity logs.
+- **Data Persistence:** Store and retrieve incident records using CSV files.
+- **Report Generation:** Generate incident summaries and status statistics.
 
-The project demonstrates:
+## 🖥️ Application Screenshots
 
-- Encapsulation
-- Inheritance
-- Polymorphism
-- Abstraction
-- Interfaces
-- Modular code organization
+> Add actual screenshots of your running application in the `screenshots` folder.
 
-## Technology Stack
+| Dashboard | Incident Management |
+|---|---|
+| ![Dashboard](screenshots/dashboard.png) | ![Incident Management](screenshots/incidents.png) |
+
+| Emergency Fleet | Dispatch and Resolution |
+|---|---|
+| ![Emergency Fleet](screenshots/fleet.png) | ![Dispatch](screenshots/dispatch.png) |
+
+## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Java 25 | Core programming language |
+| Java 25 | Core application development |
 | Java Swing | Graphical user interface |
-| CSV | Incident data storage |
+| Java Collections Framework | Incident and emergency unit management |
+| PriorityQueue | Severity-based incident prioritization |
+| File Handling | CSV-based data persistence |
 | Eclipse IDE | Development environment |
 
-## Project Structure
+## 🧠 Object-Oriented Programming Concepts
+
+RESCUEDESK demonstrates several important OOP concepts:
+
+- **Encapsulation:** Data and operations are organized within classes.
+- **Inheritance:** Specialized emergency units extend the common emergency unit model.
+- **Polymorphism:** Different emergency units implement their response behavior.
+- **Abstraction:** Common dispatch behavior is represented through an interface.
+- **Modularity:** The application is separated into models, services, interfaces, utilities, and UI components.
+
+## 🏗️ Project Structure
 
 ```text
 RESCUEDESK/
+│
 ├── data/
 │   └── incidents.csv
+│
 ├── src/
 │   ├── module-info.java
 │   └── rescuedesk/
 │       ├── Main.java
 │       ├── ReportTest.java
+│       │
 │       ├── interfaces/
+│       │   └── Dispatchable.java
+│       │
 │       ├── models/
+│       │   ├── Incident.java
+│       │   ├── EmergencyUnit.java
+│       │   ├── Ambulance.java
+│       │   ├── FireEngine.java
+│       │   └── PoliceUnit.java
+│       │
 │       ├── services/
+│       │   ├── IncidentManager.java
+│       │   ├── DispatchManager.java
+│       │   └── ReportGenerator.java
+│       │
 │       ├── ui/
+│       │   └── Dashboard.java
+│       │
 │       └── utils/
-├── .classpath
-├── .project
+│           └── FileManager.java
+│
 ├── .gitignore
+├── .project
+├── .classpath
 └── README.md
 ```
 
-## How to Run
+## ⚙️ Installation and Execution
 
-1. Install Java 25 JDK.
-2. Clone this repository.
-3. Open Eclipse IDE.
-4. Select **File → Import → Existing Projects into Workspace**.
-5. Select the cloned RESCUEDESK folder.
-6. Locate `rescuedesk.Main.java`.
-7. Run the application as a Java application.
+### Prerequisites
 
-## Team Project
+- Java Development Kit (JDK) 25
+- Windows, Linux, or macOS
+- Terminal or command prompt
 
-Developed as an academic Java Object-Oriented Programming project.
+### 1. Clone the Repository
 
-## Future Improvements
+```bash
+git clone https://github.com/harshithgbv/RESCUEDESK.git
+```
 
-- Enhanced emergency analytics dashboard
-- Improved incident reporting
-- More realistic dispatch optimization
-- Database integration
-- Additional emergency response features
+### 2. Navigate to the Project
+
+```bash
+cd RESCUEDESK
+```
+
+### 3. Compile the Source Code
+
+**PowerShell:**
+
+```powershell
+javac -d bin (Get-ChildItem .\src -Recurse -Filter *.java | ForEach-Object { $_.FullName })
+```
+
+### 4. Run the Application
+
+```powershell
+java --module-path bin -m RESCUEDESK/rescuedesk.Main
+```
+
+The RESCUEDESK dashboard should open.
+
+> Run the application from the project root directory so that the CSV data file at `data/incidents.csv` can be accessed.
+
+## 🚑 Emergency Unit Categories
+
+| Unit | Identifier | Responsibility |
+|---|---|---|
+| Ambulance | AMB-101 | Medical emergencies |
+| Fire Engine | FIR-201 | Fire emergencies |
+| Police Unit | POL-301 | Security emergencies |
+
+## 📊 Incident Severity Levels
+
+| Severity | Priority |
+|---|---|
+| CRITICAL | Highest |
+| HIGH | High |
+| MEDIUM | Moderate |
+| LOW | Lowest |
+
+## 💾 Data Management
+
+Incident records are stored in:
+
+```text
+data/incidents.csv
+```
+
+The application loads saved incident records when launched and updates the CSV file when incidents are registered, dispatched, or resolved.
+
+## 🎯 Project Objectives
+
+- Apply object-oriented programming concepts in Java.
+- Implement priority-based emergency incident management.
+- Demonstrate inheritance, interfaces, and polymorphism.
+- Build an interactive desktop application using Java Swing.
+- Understand file handling and persistent data storage.
+- Simulate emergency unit allocation and resource management.
+
+## 🔮 Future Enhancements
+
+- Real-time geographical incident tracking.
+- Map-based emergency unit visualization.
+- Database integration.
+- Improved dispatch optimization.
+- User authentication and role-based access.
+- Network-based multi-user support.
+- Real-time notifications.
+
+## 👨‍💻 Project Information
+
+**Project:** RESCUEDESK – Emergency Response Dispatch Simulator
+
+**Category:** Java Application / Object-Oriented Programming
+
+**Development Environment:** Eclipse IDE
+
+**Project Type:** Academic Team Project
+
+**Contributors:** B V Harshith Gowda Bhanu Prakash C Bharath Kumar S
 
 ---
 
-**RESCUEDESK – Simulating smarter emergency response management.**
+*RESCUEDESK is an educational simulation project developed to demonstrate emergency incident management, object-oriented programming, and priority-based resource allocation.*
